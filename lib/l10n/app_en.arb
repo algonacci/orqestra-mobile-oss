@@ -1,0 +1,236 @@
+{
+  "@@locale": "en",
+  "appTitle": "Orqestra",
+  "pageNotFound": "Page not found. Back to Command Center",
+  "navCommand": "Command Center",
+  "navInbox": "Inbox",
+  "navChats": "Chats",
+  "settingsLabel": "Settings",
+  "pressBackAgain": "Press back again to exit",
+  "newChat": "New chat",
+  "captureTitle": "Quick capture",
+  "captureHint": "Idea, task, or anything to follow up",
+  "captureEntity": "Entity",
+  "captureNoEntity": "No entity",
+  "captureSaved": "Saved to Inbox",
+  "save": "Save",
+  "loginSubtitle": "Your company's work on the phone. Sign in with your Orqestra account email.",
+  "loginEmailLabel": "Email",
+  "loginEmailInvalid": "Enter a valid email",
+  "loginSendLink": "Send sign-in link",
+  "loginSendFailed": "The link could not be sent. Try again shortly.",
+  "loginCheckEmail": "Open the link sent to {email}",
+  "@loginCheckEmail": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "loginWaiting": "This screen continues by itself once the link is opened.",
+  "loginExpired": "The link expired. Send a new one.",
+  "loginRevoked": "This device was signed out or has no access. Sign in again.",
+  "languageIndonesian": "Indonesian",
+  "languageEnglish": "English",
+  "languageIndonesianShort": "ID",
+  "languageEnglishShort": "EN",
+  "cancelButton": "Cancel",
+  "justNow": "just now",
+  "minutesAgo": "{n} min ago",
+  "@minutesAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "hoursAgo": "{n} h ago",
+  "@hoursAgo": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "approvalWants": "Wants to use {tool}",
+  "@approvalWants": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalAllowOnce": "Allow once",
+  "approvalDeny": "Deny",
+  "approvalAllowed": "Allowed",
+  "approvalDenied": "Denied",
+  "decisionAllow": "Allowed",
+  "decisionDeny": "Denied",
+  "approvalAlreadyDesktop": "Already answered on the desktop: {decision}",
+  "@approvalAlreadyDesktop": {
+    "placeholders": {
+      "decision": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalAlreadyMobile": "Already answered from a phone: {decision}",
+  "@approvalAlreadyMobile": {
+    "placeholders": {
+      "decision": {
+        "type": "String"
+      }
+    }
+  },
+  "approvalExpired": "Expired; the agent no longer waits",
+  "openChat": "Open chat",
+  "errorNetwork": "Could not reach the server",
+  "sectionJobs": "Sent from this phone",
+  "sectionRuns": "Running now",
+  "sectionEvents": "Latest events",
+  "sectionEntities": "Entities",
+  "emptyRuns": "No agent is running",
+  "emptyEvents": "No events yet",
+  "emptyEntities": "No entities synced yet",
+  "neverSynced": "Not synced yet",
+  "lastSynced": "Synced {when}",
+  "@lastSynced": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "unsentCount": "{n} not sent yet",
+  "@unsentCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "syncFailed": "last sync failed",
+  "jobUnsent": "Not sent yet",
+  "jobPending": "Waiting for {device}",
+  "@jobPending": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "jobClaimed": "Running on {device}",
+  "@jobClaimed": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "jobDone": "Done",
+  "jobFailed": "Failed: {error}",
+  "@jobFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyInbox": "Inbox is empty",
+  "inboxRunDone": "Run finished",
+  "inboxRunFailed": "Run failed",
+  "inboxCapture": "Knowledge capture",
+  "inboxNote": "Note",
+  "inboxResolve": "Done",
+  "inboxResolved": "Marked done",
+  "emptyChats": "No synced chats yet",
+  "untitledChat": "Untitled chat",
+  "messageQueued": "Sent; the desktop runs it next",
+  "showTools": "Show tool output",
+  "hideTools": "Hide tool output",
+  "chatLoadFailed": "Could not load this chat. Tap to retry.",
+  "composerHint": "Message the agent",
+  "composerHintBusy": "Agent is working; your message waits its turn",
+  "send": "Send",
+  "newChatProject": "Project",
+  "newChatNoProjects": "No project has a folder yet. Set one on the desktop (Project → folder).",
+  "newChatAgent": "Agent",
+  "newChatDevice": "Run on",
+  "newChatPrompt": "First prompt",
+  "newChatStart": "Start",
+  "newChatPickProject": "Pick a project first",
+  "newChatNoDevice": "No desktop is signed in to this account",
+  "newChatSent": "Sent to {device}",
+  "@newChatSent": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "accountTitle": "Account",
+  "executorTitle": "Executor device",
+  "executorSubtitle": "New chats from this phone run here. Pick one that stays on.",
+  "none": "None",
+  "signOut": "Sign out",
+  "signOutTitle": "Sign out?",
+  "signOutMessage": "This device's token is revoked and the cached data on this phone is deleted.",
+  "darkModeTitle": "Dark mode",
+  "languageTitle": "Language",
+  "versionTitle": "Version",
+  "connectionOnline": "Online",
+  "connectionOffline": "Offline",
+  "connectionReconnecting": "Reconnecting…",
+  "projectNoFolder": "No folder",
+  "statusActive": "Active",
+  "statusPlanned": "Planned",
+  "statusPaused": "Paused",
+  "statusDone": "Done",
+  "statusCancelled": "Cancelled",
+  "syncing": "Syncing…",
+  "statusWaiting": "{n} waiting for you",
+  "@statusWaiting": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "statusInbox": "{n} in Inbox",
+  "@statusInbox": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "statusRunning": "{n} running",
+  "@statusRunning": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "inboxSwipeHint": "Swipe left to mark done",
+  "captureEntityPick": "Add entity",
+  "captureEntityIs": "Entity: {name}",
+  "@captureEntityIs": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "choose": "Choose",
+  "newChatNoPrompt": "Write the first prompt",
+  "newChatPromptHint": "What should the agent do?",
+  "appearanceTitle": "Appearance",
+  "loginServerLabel": "Server URL (https://…)",
+  "loginServerHint": "The address of your own orqestra-sync server.",
+  "loginServerInvalid": "Enter a valid https:// server URL",
+  "serverTitle": "Server",
+  "changeServer": "Change server",
+  "changeServerTitle": "Change server?",
+  "changeServerMessage": "You are signed out and the cached data on this phone is deleted. Then enter the new server URL."
+}
