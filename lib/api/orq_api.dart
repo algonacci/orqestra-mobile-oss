@@ -87,6 +87,18 @@ class OrqApi {
     return LoginResult(status, token: d['token'] as String, deviceId: d['device_id']?.toString(), me: d);
   }
 
+  /// Takes a pairing request scanned from a desktop's QR. No auth: the poll
+  /// token is the proof. [nonce] is this phone's 64-hex secret; the server
+  /// stores it so the desktop can show a code only this phone can match.
+  /// Returns false when the server says 404 (used, expired or wrong token).
+  Future<bool> pairClaim(String requestId, String pollToken, String device, String nonce) async {
+    final r = await _d.post('/auth/pair/claim',
+        data: {'request_id': requestId, 'poll_token': pollToken, 'device': device, 'nonce': nonce});
+    if (r.statusCode == 404) return false;
+    final d = _check(r);
+    return d['status']?.toString() == 'claimed';
+  }
+
   Future<Map<String, dynamic>> me() async => _check(await _d.get('/v1/me', options: _auth));
 
   Future<void> logout() async {

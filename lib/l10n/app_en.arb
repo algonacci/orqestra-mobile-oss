@@ -252,5 +252,77 @@
       }
     }
   },
-  "sectionChats": "Sessions"
+  "sectionChats": "Sessions",
+  "sectionEvents": "Latest events",
+  "emptyEvents": "No events yet",
+  "loginScanQr": "Scan QR from desktop",
+  "pairTitle": "Pair desktop",
+  "pairClose": "Close",
+  "pairHelp": "How pairing works",
+  "pairHelpTitle": "Pairing a desktop",
+  "pairHelpBody": "Scan the QR that Orqestra desktop shows under Settings → Sync → Pair phone. This phone reads it straight from the screen; nothing is picked from the gallery.",
+  "pairTorchOn": "Turn the light on",
+  "pairTorchOff": "Turn the light off",
+  "pairScanTitle": "Point at the QR on your Mac",
+  "pairScanHint": "In Orqestra desktop open Settings → Sync → Pair phone.",
+  "pairStepScan": "Scan",
+  "pairStepMatch": "Match the code",
+  "pairStepAllow": "Allow",
+  "pairDetected": "QR read",
+  "pairContacting": "Contacting {host}…",
+  "@pairContacting": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pairVerifyConnected": "Server · {host}",
+  "@pairVerifyConnected": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pairVerifyTitle": "Match this code with your Mac",
+  "pairVerifyNote": "This code is for this phone only. If it does not match the screen, do not tap Allow.",
+  "pairVerifyMacShows": "The Mac shows \"{device} wants to sign in. Check code {code}\" with an Allow button.",
+  "@pairVerifyMacShows": {
+    "placeholders": {
+      "device": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "pairInvalid": "That is not an Orqestra pairing code.",
+  "pairCheckCodeLabel": "Check code",
+  "pairWaiting": "Waiting for approval on the Mac",
+  "pairSuccessTitle": "Phone connected",
+  "pairSuccessBody": "This phone can now send prompts and answer agent permissions on {host}.",
+  "@pairSuccessBody": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "pairStart": "Start",
+  "pairScanAgain": "Scan again",
+  "pairBack": "Back",
+  "pairOpenSettings": "Open Settings",
+  "pairErrUsedTitle": "This QR is already used",
+  "pairErrUsedBody": "Another device scanned it first, or it expired. Make a new QR on the Mac and scan again.",
+  "pairErrDeniedTitle": "Denied on the Mac",
+  "pairErrDeniedBody": "The desktop rejected this phone. Scan a new QR and allow it there.",
+  "pairErrTimeoutTitle": "No answer from the Mac",
+  "pairErrTimeoutBody": "The code expired before the desktop allowed it. Scan a new QR.",
+  "pairErrNetworkTitle": "Cannot reach the server",
+  "pairErrNetworkBody": "The server did not answer. Check the address on the Mac and this phone's connection.",
+  "pairErrCameraTitle": "Camera access is off",
+  "pairErrCameraBody": "Orqestra needs the camera to read the QR. Turn it on in Settings.",
+  "pairErrInvalidTitle": "Not an Orqestra QR"
 }

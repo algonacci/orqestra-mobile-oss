@@ -433,4 +433,143 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sectionChats => 'Sessions';
+
+  @override
+  String get sectionEvents => 'Latest events';
+
+  @override
+  String get emptyEvents => 'No events yet';
+
+  @override
+  String get loginScanQr => 'Scan QR from desktop';
+
+  @override
+  String get pairTitle => 'Pair desktop';
+
+  @override
+  String get pairClose => 'Close';
+
+  @override
+  String get pairHelp => 'How pairing works';
+
+  @override
+  String get pairHelpTitle => 'Pairing a desktop';
+
+  @override
+  String get pairHelpBody =>
+      'Scan the QR that Orqestra desktop shows under Settings → Sync → Pair phone. This phone reads it straight from the screen; nothing is picked from the gallery.';
+
+  @override
+  String get pairTorchOn => 'Turn the light on';
+
+  @override
+  String get pairTorchOff => 'Turn the light off';
+
+  @override
+  String get pairScanTitle => 'Point at the QR on your Mac';
+
+  @override
+  String get pairScanHint =>
+      'In Orqestra desktop open Settings → Sync → Pair phone.';
+
+  @override
+  String get pairStepScan => 'Scan';
+
+  @override
+  String get pairStepMatch => 'Match the code';
+
+  @override
+  String get pairStepAllow => 'Allow';
+
+  @override
+  String get pairDetected => 'QR read';
+
+  @override
+  String pairContacting(String host) {
+    return 'Contacting $host…';
+  }
+
+  @override
+  String pairVerifyConnected(String host) {
+    return 'Server · $host';
+  }
+
+  @override
+  String get pairVerifyTitle => 'Match this code with your Mac';
+
+  @override
+  String get pairVerifyNote =>
+      'This code is for this phone only. If it does not match the screen, do not tap Allow.';
+
+  @override
+  String pairVerifyMacShows(String device, String code) {
+    return 'The Mac shows \"$device wants to sign in. Check code $code\" with an Allow button.';
+  }
+
+  @override
+  String get pairInvalid => 'That is not an Orqestra pairing code.';
+
+  @override
+  String get pairCheckCodeLabel => 'Check code';
+
+  @override
+  String get pairWaiting => 'Waiting for approval on the Mac';
+
+  @override
+  String get pairSuccessTitle => 'Phone connected';
+
+  @override
+  String pairSuccessBody(String host) {
+    return 'This phone can now send prompts and answer agent permissions on $host.';
+  }
+
+  @override
+  String get pairStart => 'Start';
+
+  @override
+  String get pairScanAgain => 'Scan again';
+
+  @override
+  String get pairBack => 'Back';
+
+  @override
+  String get pairOpenSettings => 'Open Settings';
+
+  @override
+  String get pairErrUsedTitle => 'This QR is already used';
+
+  @override
+  String get pairErrUsedBody =>
+      'Another device scanned it first, or it expired. Make a new QR on the Mac and scan again.';
+
+  @override
+  String get pairErrDeniedTitle => 'Denied on the Mac';
+
+  @override
+  String get pairErrDeniedBody =>
+      'The desktop rejected this phone. Scan a new QR and allow it there.';
+
+  @override
+  String get pairErrTimeoutTitle => 'No answer from the Mac';
+
+  @override
+  String get pairErrTimeoutBody =>
+      'The code expired before the desktop allowed it. Scan a new QR.';
+
+  @override
+  String get pairErrNetworkTitle => 'Cannot reach the server';
+
+  @override
+  String get pairErrNetworkBody =>
+      'The server did not answer. Check the address on the Mac and this phone\'s connection.';
+
+  @override
+  String get pairErrCameraTitle => 'Camera access is off';
+
+  @override
+  String get pairErrCameraBody =>
+      'Orqestra needs the camera to read the QR. Turn it on in Settings.';
+
+  @override
+  String get pairErrInvalidTitle => 'Not an Orqestra QR';
 }
