@@ -13,13 +13,63 @@ import '../../utils/toast_helper.dart';
 import '../../widgets/adaptive.dart';
 import '../../widgets/approval_card.dart';
 import '../../widgets/capture_sheet.dart';
+import '../../widgets/layout.dart';
 import '../../widgets/md.dart';
 
-class InboxTab extends StatelessWidget {
+String _kindLabel(AppLocalizations l10n, Rec item) => switch (item.s('kind')) {
+      'run_done' => l10n.inboxRunDone,
+      'run_failed' => l10n.inboxRunFailed,
+      'capture' || 'capture_review' => l10n.inboxCapture,
+      'note' => l10n.inboxNote,
+      'summary' => l10n.inboxSummary,
+      _ => item.s('kind'),
+    };
+
+/// On a wide screen an item opens in a pane beside the list instead of a sheet.
+class InboxTab extends StatefulWidget {
   const InboxTab({super.key});
 
   @override
+  State<InboxTab> createState() => _InboxTabState();
+}
+
+class _InboxTabState extends State<InboxTab> {
+  String? _selected;
+
+  void _open(Rec item) {
+    final l10n = AppLocalizations.of(context)!;
+    context.read<AppStore>().markRead(item);
+    if (twoPaneOf(context)) {
+      setState(() => _selected = item.id);
+    } else {
+      showSheet(context, (c) => _InboxDetail(item: item, kind: _kindLabel(l10n, item)));
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (!twoPaneOf(context)) return _list(context);
+    final l10n = AppLocalizations.of(context)!;
+    final store = context.watch<AppStore>();
+    final item = store.openInbox.where((e) => e.id == _selected).firstOrNull;
+    return TwoPane(
+      list: _list(context),
+      detail: item == null
+          ? PaneEmpty(l10n.inboxPaneEmpty)
+          : ColoredBox(
+              color: Tok.of(context).bg,
+              child: SafeArea(
+                left: false,
+                child: SingleChildScrollView(
+                  key: ValueKey(item.id),
+                  child: _InboxDetail(item: item, kind: _kindLabel(l10n, item), onClose: () => setState(() => _selected = null)),
+                ),
+              ),
+            ),
+    );
+  }
+
+  Widget _list(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final store = context.watch<AppStore>();
     final items = store.openInbox;
@@ -41,7 +91,7 @@ class InboxTab extends StatelessWidget {
         SliverToBoxAdapter(
           child: Section(
             footer: items.isEmpty ? null : l10n.inboxSwipeHint,
-            children: items.isEmpty ? [EmptyNote(l10n.emptyInbox)] : [for (final it in items) _InboxRow(item: it)],
+            children: items.isEmpty ? [EmptyNote(l10n.emptyInbox)] : [for (final it in items) _InboxRow(item: it, selected: it.id == _selected, onOpen: () => _open(it))],
           ),
         ),
       ],
@@ -50,16 +100,10 @@ class InboxTab extends StatelessWidget {
 }
 
 class _InboxRow extends StatelessWidget {
-  const _InboxRow({required this.item});
+  const _InboxRow({required this.item, required this.selected, required this.onOpen});
   final Rec item;
-
-  String _kind(AppLocalizations l10n) => switch (item.s('kind')) {
-        'run_done' => l10n.inboxRunDone,
-        'run_failed' => l10n.inboxRunFailed,
-        'capture' || 'capture_review' => l10n.inboxCapture,
-        'note' => l10n.inboxNote,
-        _ => item.s('kind'),
-      };
+  final bool selected;
+  final VoidCallback onOpen;
 
   @override
   Widget build(BuildContext context) {
@@ -90,20 +134,22 @@ class _InboxRow extends StatelessWidget {
         ),
         title: item.s('title'),
         titleStyle: TextStyle(fontWeight: unread ? FontWeight.w600 : FontWeight.w400),
-        subtitle: '${_kind(l10n)} · ${ago(context, item.i('created_at'))}',
-        onTap: () {
-          store.markRead(item);
-          showSheet(context, (c) => _InboxDetail(item: item, kind: _kind(l10n)));
-        },
+        subtitle: '${_kindLabel(l10n, item)} · ${ago(context, item.i('created_at'))}',
+        selected: selected,
+        onTap: onOpen,
       ),
     );
   }
 }
 
 class _InboxDetail extends StatelessWidget {
-  const _InboxDetail({required this.item, required this.kind});
+  const _InboxDetail({required this.item, required this.kind, this.onClose});
   final Rec item;
   final String kind;
+  /// Set when shown in a pane; a sheet closes itself instead.
+  final VoidCallback? onClose;
+
+  void _close(BuildContext context) => onClose == null ? Navigator.pop(context) : onClose!();
 
   @override
   Widget build(BuildContext context) {
@@ -120,10 +166,13 @@ class _InboxDetail extends StatelessWidget {
         Text(item.s('title'), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: t.text)),
         if (item.s('body').isNotEmpty) ...[
           const SizedBox(height: 10),
-          ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .45),
-            child: SingleChildScrollView(child: Md(item.s('body'), fontSize: 14)),
-          ),
+          if (onClose != null)
+            Md(item.s('body'), fontSize: 14)
+          else
+            ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .45),
+              child: SingleChildScrollView(child: Md(item.s('body'), fontSize: 14)),
+            ),
         ],
         const SizedBox(height: 12),
         Row(children: [
@@ -131,8 +180,8 @@ class _InboxDetail extends StatelessWidget {
             TextAction(
               label: l10n.openChat,
               onPressed: () {
-                Navigator.pop(context);
-                context.push('${AppRoutes.chat}/$session');
+                if (onClose == null) Navigator.pop(context);
+                context.go(chatPath(session));
               },
             ),
           const Spacer(),
@@ -140,7 +189,7 @@ class _InboxDetail extends StatelessWidget {
             label: l10n.inboxResolve,
             onPressed: () {
               store.resolve(item);
-              Navigator.pop(context);
+              _close(context);
             },
           ),
         ]),

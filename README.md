@@ -14,11 +14,13 @@
 A companion app for the [Orqestra](https://github.com/algonacci/orqestra-oss)
 desktop app. While you are away from your computer you can:
 
-- see what your agents are doing (Command Center: running runs, latest events,
-  projects per entity);
+- see what your agents are doing (Command Center: active runs, approvals, and projects per entity);
 - answer an agent that waits for permission (**Allow once** / **Deny**);
-- send a message to an existing chat, or start a new chat in a project;
-- work through the Inbox and capture quick notes, also offline.
+- send a message to an existing chat, or start a project chat from the Command Center;
+- read Inbox items in order of urgency and capture quick notes offline.
+
+At widths of 600 dp and up, the chat and Inbox screens show the list beside
+the selected item. Chat drafts stay in place while you fold or unfold the device.
 
 The phone never runs agents. Every turn runs on one of your desktops; the phone
 only talks to a sync server that **you** run. There is no default server and no

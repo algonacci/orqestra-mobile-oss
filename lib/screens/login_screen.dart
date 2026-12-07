@@ -114,75 +114,83 @@ class _LoginScreenState extends State<LoginScreen> {
     final revoked = context.select<Session, bool>((s) => s.revoked);
 
     final body = SafeArea(
-      child: ListView(
-        padding: const EdgeInsets.fromLTRB(24, 56, 24, 24),
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(14),
-            child: Image.asset('assets/launcher/icon.png', width: 56, height: 56, alignment: Alignment.centerLeft),
+      child: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 420),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: Image.asset('assets/launcher/icon.png', width: 56, height: 56),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Text(l10n.appTitle, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: t.text, letterSpacing: -.5)),
+                const SizedBox(height: 6),
+                Text(l10n.loginSubtitle, textAlign: TextAlign.center, style: TextStyle(fontSize: 15, color: t.muted, height: 1.35)),
+                const SizedBox(height: 28),
+                if (revoked && _pending == null) ...[
+                  Text(l10n.loginRevoked, textAlign: TextAlign.center, style: TextStyle(color: t.danger, fontSize: 14)),
+                  const SizedBox(height: 16),
+                ],
+                if (_pending == null) ...[
+                  AdaptiveField(
+                    controller: _server,
+                    placeholder: l10n.loginServerLabel,
+                    keyboardType: TextInputType.url,
+                    enabled: !_busy,
+                  ),
+                  const SizedBox(height: 6),
+                  Text(l10n.loginServerHint, style: TextStyle(fontSize: 13, color: t.muted)),
+                  const SizedBox(height: 12),
+                  AdaptiveField(
+                    controller: _email,
+                    placeholder: l10n.loginEmailLabel,
+                    keyboardType: TextInputType.emailAddress,
+                    autofillHints: const [AutofillHints.email],
+                    enabled: !_busy,
+                    onSubmitted: (_) => _start(),
+                  ),
+                  const SizedBox(height: 12),
+                  SizedBox(width: double.infinity, child: PrimaryButton(label: l10n.loginSendLink, busy: _busy, onPressed: _start)),
+                ] else ...[
+                  Text(l10n.loginCheckEmail(_email.text.trim()), textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: t.text)),
+                  const SizedBox(height: 6),
+                  Text(l10n.loginWaiting, textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: t.muted)),
+                  const SizedBox(height: 20),
+                  const Center(child: Spinner(size: 22)),
+                  const SizedBox(height: 12),
+                  Center(
+                    child: TextAction(
+                      label: l10n.cancelButton,
+                      onPressed: () {
+                        _poll?.cancel();
+                        setState(() => _pending = null);
+                      },
+                    ),
+                  ),
+                ],
+                if (_error != null) ...[
+                  const SizedBox(height: 12),
+                  Text(_error!, textAlign: TextAlign.center, style: TextStyle(color: t.danger)),
+                ],
+                const SizedBox(height: 40),
+                Center(
+                  child: Segmented<String>(
+                    values: const ['id', 'en'],
+                    labels: [l10n.languageIndonesian, l10n.languageEnglish],
+                    selected: themeManager.locale.languageCode,
+                    onChanged: (v) => themeManager.setLocale(Locale(v)),
+                  ),
+                ),
+              ],
+            ),
           ),
-          const SizedBox(height: 20),
-          Text(l10n.appTitle, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w700, color: t.text, letterSpacing: -.5)),
-          const SizedBox(height: 6),
-          Text(l10n.loginSubtitle, style: TextStyle(fontSize: 15, color: t.muted, height: 1.35)),
-          const SizedBox(height: 28),
-          if (revoked && _pending == null) ...[
-            Text(l10n.loginRevoked, style: TextStyle(color: t.danger, fontSize: 14)),
-            const SizedBox(height: 16),
-          ],
-          if (_pending == null) ...[
-            AdaptiveField(
-              controller: _server,
-              placeholder: l10n.loginServerLabel,
-              keyboardType: TextInputType.url,
-              enabled: !_busy,
-            ),
-            const SizedBox(height: 6),
-            Text(l10n.loginServerHint, style: TextStyle(fontSize: 13, color: t.muted)),
-            const SizedBox(height: 12),
-            AdaptiveField(
-              controller: _email,
-              placeholder: l10n.loginEmailLabel,
-              keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.email],
-              enabled: !_busy,
-              onSubmitted: (_) => _start(),
-            ),
-            const SizedBox(height: 12),
-            SizedBox(width: double.infinity, child: PrimaryButton(label: l10n.loginSendLink, busy: _busy, onPressed: _start)),
-          ] else ...[
-            Text(l10n.loginCheckEmail(_email.text.trim()), style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: t.text)),
-            const SizedBox(height: 6),
-            Text(l10n.loginWaiting, style: TextStyle(fontSize: 14, color: t.muted)),
-            const SizedBox(height: 20),
-            const Align(alignment: Alignment.centerLeft, child: Spinner(size: 22)),
-            const SizedBox(height: 12),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextAction(
-                label: l10n.cancelButton,
-                onPressed: () {
-                  _poll?.cancel();
-                  setState(() => _pending = null);
-                },
-              ),
-            ),
-          ],
-          if (_error != null) ...[
-            const SizedBox(height: 12),
-            Text(_error!, style: TextStyle(color: t.danger)),
-          ],
-          const SizedBox(height: 40),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Segmented<String>(
-              values: const ['id', 'en'],
-              labels: [l10n.languageIndonesian, l10n.languageEnglish],
-              selected: themeManager.locale.languageCode,
-              onChanged: (v) => themeManager.setLocale(Locale(v)),
-            ),
-          ),
-        ],
+        ),
       ),
     );
 

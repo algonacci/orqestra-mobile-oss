@@ -30,9 +30,6 @@ void fillDemo(Session session, AppStore store) {
       Rec('project', 'p3', now, {'name': 'Acme Payroll', 'entity': 'e1', 'status': 'planned', 'context_dir': ''}),
       Rec('project', 'p4', now, {'name': 'Northwind Shop', 'entity': 'e2', 'status': 'active', 'context_dir': '~/notes/northwind/shop'}),
       Rec('run', 'r1', now, {'session': 'c1', 'runtime': 'claude', 'model': 'opus', 'status': 'running', 'prompt': 'Fix the flaky checkout test', 'started_at': ago(4)}),
-      Rec('event', 'v1', now, {'at': ago(2), 'kind': 'run.started', 'summary': 'Run started · Fix the flaky checkout test'}),
-      Rec('event', 'v2', now, {'at': ago(38), 'kind': 'project.context_dir', 'summary': 'Context folder for Acme Billing · ~/notes/acme/billing'}),
-      Rec('event', 'v3', now, {'at': ago(190), 'kind': 'run.done', 'summary': 'Run finished · Weekly sales summary for Northwind Shop'}),
       Rec('inbox', 'i1', now, {'kind': 'run_failed', 'title': 'Build failed: go vet found 2 issues', 'body': 'vet: ./main.go:41: unreachable code', 'created_at': ago(12)}),
       Rec('inbox', 'i2', now, {'kind': 'run_done', 'title': 'November sales report is ready', 'body': '', 'created_at': ago(70), 'read_at': ago(60)}),
       Rec('inbox', 'i3', now, {'kind': 'note', 'title': 'Idea: daily order summary by email', 'body': 'Idea: daily order summary by email', 'created_at': ago(300)}),
@@ -64,7 +61,7 @@ void fillDemo(Session session, AppStore store) {
 
 /// Walks the screens so a simulator screenshot can catch each one.
 void cycleDemo(GoRouter router, ThemeManager theme) {
-  const stops = ['/home', '/inbox', '/chats', '/chat/c1', '/new-chat', '/settings'];
+  const stops = ['/home', '/inbox', '/chats', '/chats/c1', '/new-chat', '/settings'];
   var i = 0;
   var dark = false;
   Timer.periodic(const Duration(seconds: 5), (_) {

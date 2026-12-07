@@ -6,16 +6,18 @@ class AppRoutes {
   static const String inbox = '/inbox';
   static const String chats = '/chats';
   static const String settings = '/settings';
-  static const String chat = '/chat';
   static const String newChat = '/new-chat';
   static const String talker = '/talker';
 }
+
+String chatPath(String uid) => '${AppRoutes.chats}/$uid';
 
 class PrefKeys {
   static const String isDarkMode = 'is_dark_mode';
   static const String animationEnabled = 'animation_enabled';
   static const String executor = 'executor_device';
   static const String lastRuntime = 'last_runtime';
+  static const String lastProject = 'last_project';
   static const String serverUrl = 'server_url';
 }
 

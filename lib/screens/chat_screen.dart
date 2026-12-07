@@ -19,16 +19,19 @@ import 'tabs/home_tab.dart' show jobStateLabel;
 /// A synced chat, read from its body, with a composer that hands the message
 /// to the desktop that last ran the chat.
 class ChatScreen extends StatefulWidget {
-  const ChatScreen({required this.uid, super.key});
+  const ChatScreen({required this.uid, this.embedded = false, super.key});
 
   final String uid;
+  /// Shown as the right pane beside the chat list: no back button.
+  final bool embedded;
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
 }
 
 class _ChatScreenState extends State<ChatScreen> {
-  final _text = TextEditingController();
+  late final AppStore _store = context.read<AppStore>();
+  late final _text = TextEditingController(text: _store.drafts[widget.uid])..addListener(_keepDraft);
   Map<String, dynamic>? _body;
   bool _loading = true;
   bool _failed = false;
@@ -41,6 +44,14 @@ class _ChatScreenState extends State<ChatScreen> {
     super.initState();
     _load();
     _timer = Timer.periodic(const Duration(seconds: 10), (_) => _refresh());
+  }
+
+  void _keepDraft() {
+    if (!_store.session.signedIn || _text.text.isEmpty) {
+      _store.drafts.remove(widget.uid);
+    } else {
+      _store.drafts[widget.uid] = _text.text;
+    }
   }
 
   @override
@@ -117,7 +128,7 @@ class _ChatScreenState extends State<ChatScreen> {
       onPressed: () => setState(() => _showTools = !_showTools),
     );
 
-    final list = _loading
+    final thread = _loading
         ? const Center(child: Spinner(size: 22))
         : (_failed && body == null)
             ? Center(child: TextAction(label: l10n.chatLoadFailed, onPressed: _load))
@@ -130,6 +141,13 @@ class _ChatScreenState extends State<ChatScreen> {
                   for (final m in shown.reversed) _Message(msg: m),
                 ],
               );
+    // Size bubbles from the text column for readable lines on wide screens.
+    final list = Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 820),
+        child: LayoutBuilder(builder: (_, c) => _PaneWidth(width: c.maxWidth, child: thread)),
+      ),
+    );
 
     final composer = deleted
         ? const SizedBox.shrink()
@@ -171,14 +189,18 @@ class _ChatScreenState extends State<ChatScreen> {
         navigationBar: CupertinoNavigationBar(
           middle: titleW,
           trailing: toolsToggle,
-          previousPageTitle: l10n.navChats,
+          previousPageTitle: widget.embedded ? null : l10n.navChats,
+          automaticallyImplyLeading: !widget.embedded,
           backgroundColor: t.bg.withValues(alpha: .94),
           border: Border(bottom: BorderSide(color: t.border, width: .5)),
         ),
         child: SafeArea(bottom: false, child: Material(type: MaterialType.transparency, child: content)),
       );
     }
-    return Scaffold(appBar: AppBar(title: titleW, centerTitle: false, actions: [toolsToggle]), body: content);
+    return Scaffold(
+      appBar: AppBar(title: titleW, centerTitle: false, automaticallyImplyLeading: !widget.embedded, actions: [toolsToggle]),
+      body: content,
+    );
   }
 }
 
@@ -191,7 +213,7 @@ class _Message extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Tok.of(context);
-    final w = MediaQuery.sizeOf(context).width;
+    final w = _paneWidth(context);
     switch (msg.role) {
       case ChatRole.user:
         return Align(
@@ -248,7 +270,7 @@ class _JobBubble extends StatelessWidget {
       child: Container(
         margin: const EdgeInsets.only(top: 10, bottom: 4, left: 40),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-        constraints: BoxConstraints(maxWidth: MediaQuery.sizeOf(context).width * .82),
+        constraints: BoxConstraints(maxWidth: _paneWidth(context) * .82),
         decoration: BoxDecoration(
           color: t.userBubble.withValues(alpha: .5),
           border: Border.all(color: failed ? t.danger : t.gold.withValues(alpha: .7)),
@@ -262,4 +284,16 @@ class _JobBubble extends StatelessWidget {
       ),
     );
   }
+}
+
+double _paneWidth(BuildContext context) => _PaneWidth.of(context) ?? MediaQuery.sizeOf(context).width;
+
+class _PaneWidth extends InheritedWidget {
+  const _PaneWidth({required this.width, required super.child});
+  final double width;
+
+  static double? of(BuildContext context) => context.dependOnInheritedWidgetOfExactType<_PaneWidth>()?.width;
+
+  @override
+  bool updateShouldNotify(_PaneWidth old) => old.width != width;
 }

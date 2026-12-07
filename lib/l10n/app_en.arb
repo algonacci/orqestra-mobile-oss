@@ -87,10 +87,8 @@
   "errorNetwork": "Could not reach the server",
   "sectionJobs": "Sent from this phone",
   "sectionRuns": "Running now",
-  "sectionEvents": "Latest events",
   "sectionEntities": "Entities",
   "emptyRuns": "No agent is running",
-  "emptyEvents": "No events yet",
   "emptyEntities": "No entities synced yet",
   "neverSynced": "Not synced yet",
   "lastSynced": "Synced {when}",
@@ -232,5 +230,27 @@
   "serverTitle": "Server",
   "changeServer": "Change server",
   "changeServerTitle": "Change server?",
-  "changeServerMessage": "You are signed out and the cached data on this phone is deleted. Then enter the new server URL."
+  "changeServerMessage": "You are signed out and the cached data on this phone is deleted. Then enter the new server URL.",
+  "navCommandShort": "Command",
+  "inboxSummary": "Morning summary",
+  "chatPaneEmpty": "Pick a chat on the left",
+  "inboxPaneEmpty": "Pick an inbox item on the left",
+  "quickPromptHint": "Throw a task at {agent}…",
+  "@quickPromptHint": {
+    "placeholders": {
+      "agent": {
+        "type": "String"
+      }
+    }
+  },
+  "quickPromptSend": "Send",
+  "quickPromptIn": "in {project}",
+  "@quickPromptIn": {
+    "placeholders": {
+      "project": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionChats": "Sessions"
 }

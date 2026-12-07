@@ -158,16 +158,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get sectionRuns => 'Sedang berjalan';
 
   @override
-  String get sectionEvents => 'Event terbaru';
-
-  @override
   String get sectionEntities => 'Entitas';
 
   @override
   String get emptyRuns => 'Tidak ada agent yang berjalan';
-
-  @override
-  String get emptyEvents => 'Belum ada event';
 
   @override
   String get emptyEntities => 'Belum ada entitas yang tersinkron';
@@ -408,4 +402,32 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get changeServerMessage =>
       'Kamu keluar dan data cache di HP ini dihapus. Setelah itu isi URL server yang baru.';
+
+  @override
+  String get navCommandShort => 'Command';
+
+  @override
+  String get inboxSummary => 'Ringkasan pagi';
+
+  @override
+  String get chatPaneEmpty => 'Pilih chat di kiri';
+
+  @override
+  String get inboxPaneEmpty => 'Pilih item inbox di kiri';
+
+  @override
+  String quickPromptHint(String agent) {
+    return 'Lempar tugas ke $agent…';
+  }
+
+  @override
+  String get quickPromptSend => 'Kirim';
+
+  @override
+  String quickPromptIn(String project) {
+    return 'di $project';
+  }
+
+  @override
+  String get sectionChats => 'Sesi';
 }

@@ -37,10 +37,9 @@ D1 + R2), and this app.
    phone polls until the link is opened → the phone stores its own device token
    in secure storage and the server URL in app preferences. Before a URL is
    entered the app makes no network request.
-2. **Command Center (read).** The phone pulls `GET /v1/records?since=` and
-   shows a summary per entity: open inbox items, running runs, latest events,
-   projects. Data is cached locally (one JSON file in the app support dir) so
-   it stays readable offline.
+2. **Command Center.** The phone pulls `GET /v1/records?since=` and shows
+   active runs, pending approvals, and projects per entity. The quick prompt
+   uses the same job flow as a new chat. Cached data stays readable offline.
 3. **Inbox.** Inbox items (not approvals). The user can mark read / done;
    changes are pushed with `POST /v1/records` and reach the desktops.
 4. **Approve agent permissions.** An agent on a desktop asks for a tool → the

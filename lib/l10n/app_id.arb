@@ -45,10 +45,8 @@
   "errorNetwork": "Server tidak terjangkau",
   "sectionJobs": "Dikirim dari HP ini",
   "sectionRuns": "Sedang berjalan",
-  "sectionEvents": "Event terbaru",
   "sectionEntities": "Entitas",
   "emptyRuns": "Tidak ada agent yang berjalan",
-  "emptyEvents": "Belum ada event",
   "emptyEntities": "Belum ada entitas yang tersinkron",
   "neverSynced": "Belum pernah sinkron",
   "lastSynced": "Sinkron {when}",
@@ -120,5 +118,13 @@
   "serverTitle": "Server",
   "changeServer": "Ganti server",
   "changeServerTitle": "Ganti server?",
-  "changeServerMessage": "Kamu keluar dan data cache di HP ini dihapus. Setelah itu isi URL server yang baru."
+  "changeServerMessage": "Kamu keluar dan data cache di HP ini dihapus. Setelah itu isi URL server yang baru.",
+  "navCommandShort": "Command",
+  "inboxSummary": "Ringkasan pagi",
+  "chatPaneEmpty": "Pilih chat di kiri",
+  "inboxPaneEmpty": "Pilih item inbox di kiri",
+  "quickPromptHint": "Lempar tugas ke {agent}…",
+  "quickPromptSend": "Kirim",
+  "quickPromptIn": "di {project}",
+  "sectionChats": "Sesi"
 }
