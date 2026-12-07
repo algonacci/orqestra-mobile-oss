@@ -33,6 +33,9 @@ class AppStore extends ChangeNotifier {
   final List<Map<String, dynamic>> _outbox = [];
   Set<String> leased = const {};
 
+  /// Kept outside the chat widget so moving between panes preserves drafts.
+  final Map<String, String> drafts = {};
+
   int lastSyncMs = 0;
   bool syncing = false;
   Object? lastError;
@@ -50,16 +53,26 @@ class AppStore extends ChangeNotifier {
   List<Rec> get projects => kind('project').where((e) => e.i('archived_at') == 0).toList()
     ..sort((a, b) => a.s('name').toLowerCase().compareTo(b.s('name').toLowerCase()));
 
-  List<Rec> get openInbox => kind('inbox').where((e) => e.i('resolved_at') == 0 && e.s('kind') != 'approval').toList()
-    ..sort((a, b) => b.i('created_at').compareTo(a.i('created_at')));
+  List<Rec> get openInbox {
+    final open = kind('inbox').where((e) => e.i('resolved_at') == 0 && e.s('kind') != 'approval').toList()
+      ..sort((a, b) => b.i('created_at').compareTo(a.i('created_at')));
+    final seen = <String>{};
+    final out = [
+      for (final e in open)
+        if (!_oncePerSession.contains(e.s('kind')) || e.s('session_id').isEmpty || seen.add('${e.s('session_id')}\x00${e.s('kind')}')) e,
+    ];
+    int byRank(Rec a, Rec b) {
+      final r = inboxRank(a.s('kind')).compareTo(inboxRank(b.s('kind')));
+      return r != 0 ? r : b.i('created_at').compareTo(a.i('created_at'));
+    }
+
+    return out..sort(byRank);
+  }
+
+  static const _oncePerSession = {'run_done', 'run_failed', 'capture'};
 
   List<Rec> get activeRuns => kind('run').where((r) => r.i('ended_at') == 0 && r.s('status') == 'running').toList()
     ..sort((a, b) => b.i('started_at').compareTo(a.i('started_at')));
-
-  List<Rec> recentEvents([int n = 15]) {
-    final l = kind('event').toList()..sort((a, b) => b.i('at').compareTo(a.i('at')));
-    return l.take(n).toList();
-  }
 
   List<ChatSummary> get chats => _chats.values.where((c) => !c.deleted).toList()
     ..sort((a, b) => b.updatedMs.compareTo(a.updatedMs));
@@ -138,6 +151,7 @@ class AppStore extends ChangeNotifier {
     lastSyncMs = 0;
     _records.clear();
     _chats.clear();
+    drafts.clear();
     _jobs.clear();
     _outbox.clear();
     approvals = const [];
@@ -389,3 +403,10 @@ class AppStore extends ChangeNotifier {
     await _enqueue({'type': 'job', 'job': job});
   }
 }
+
+/// What went wrong comes before what only informs.
+int inboxRank(String kind) => switch (kind) {
+      'run_failed' || 'proactive_failed' || 'proactive_limit' || 'deal_send' => 0,
+      'capture_review' => 1,
+      _ => 2,
+    };

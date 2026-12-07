@@ -8,9 +8,8 @@ import 'package:provider/provider.dart';
 import '../constants/app_constants.dart';
 import '../state/store.dart';
 import '../theme/tokens.dart';
+import '../widgets/layout.dart';
 
-/// The tab bar (native on each platform) plus the sync loop, which runs only
-/// while the app is in front. Each tab draws its own navigation bar.
 class MainLayout extends StatefulWidget {
   const MainLayout({required this.child, super.key});
 
@@ -31,7 +30,7 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
   bool _isExiting = false;
 
   List<_Tab> _tabs(AppLocalizations l10n) => [
-        _Tab(AppRoutes.home, CupertinoIcons.square_grid_2x2, CupertinoIcons.square_grid_2x2_fill, Icons.dashboard_outlined, l10n.navCommand),
+        _Tab(AppRoutes.home, CupertinoIcons.square_grid_2x2, CupertinoIcons.square_grid_2x2_fill, Icons.dashboard_outlined, l10n.navCommandShort),
         _Tab(AppRoutes.inbox, CupertinoIcons.tray, CupertinoIcons.tray_fill, Icons.inbox_outlined, l10n.navInbox),
         _Tab(AppRoutes.chats, CupertinoIcons.chat_bubble_2, CupertinoIcons.chat_bubble_2_fill, Icons.forum_outlined, l10n.navChats),
         _Tab(AppRoutes.settings, CupertinoIcons.gear, CupertinoIcons.gear_solid, Icons.settings_outlined, l10n.settingsLabel),
@@ -66,10 +65,12 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
     return i >= 0 ? i : 0;
   }
 
-  // Android back: to the first tab, then twice to leave.
+  bool get _inChat => GoRouterState.of(context).uri.path.startsWith('${AppRoutes.chats}/');
+
+  // Let the router close a chat before handling back at the tab level.
   @override
   Future<bool> didPopRoute() async {
-    if (isIOS(context)) return false;
+    if (isIOS(context) || _inChat) return false;
     final l10n = AppLocalizations.of(context)!;
     final tabs = _tabs(l10n);
     if (_index(tabs) != 0) {
@@ -101,6 +102,38 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
 
     Widget badge(Widget icon, int n) => n == 0 ? icon : Badge(label: Text('$n'), backgroundColor: t.danger, child: icon);
 
+    if (widthClassOf(context) != WidthClass.compact) {
+      final ios = isIOS(context);
+      final rail = NavigationRail(
+        selectedIndex: index,
+        onDestinationSelected: (i) => context.go(tabs[i].route),
+        labelType: NavigationRailLabelType.all,
+        backgroundColor: t.bg,
+        indicatorColor: t.attention,
+        selectedIconTheme: IconThemeData(color: t.accent),
+        unselectedIconTheme: IconThemeData(color: t.muted),
+        selectedLabelTextStyle: TextStyle(color: t.accent, fontSize: 12, fontWeight: FontWeight.w600),
+        unselectedLabelTextStyle: TextStyle(color: t.muted, fontSize: 12),
+        destinations: [
+          for (var i = 0; i < tabs.length; i++)
+            NavigationRailDestination(
+              icon: badge(Icon(ios ? tabs[i].ios : tabs[i].material), badges[i]),
+              selectedIcon: badge(Icon(ios ? tabs[i].iosActive : tabs[i].material), badges[i]),
+              label: Text(tabs[i].label),
+            ),
+        ],
+      );
+      return Scaffold(
+        backgroundColor: t.bg,
+        body: Row(children: [
+          SafeArea(right: false, child: rail),
+          VerticalDivider(width: 1, thickness: .5, color: t.border),
+          // The scaffold body has already accounted for the keyboard.
+          Expanded(child: Builder(builder: (c) => MediaQuery.removePadding(context: c, removeLeft: true, child: widget.child))),
+        ]),
+      );
+    }
+
     final bar = isIOS(context)
         ? CupertinoTabBar(
             currentIndex: index,
@@ -127,6 +160,7 @@ class _MainLayoutState extends State<MainLayout> with WidgetsBindingObserver {
             ],
           );
 
-    return Scaffold(body: widget.child, bottomNavigationBar: bar);
+    // A chat on a narrow screen gets the whole height for its composer.
+    return Scaffold(body: widget.child, bottomNavigationBar: _inChat ? null : bar);
   }
 }

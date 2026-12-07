@@ -160,16 +160,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sectionRuns => 'Running now';
 
   @override
-  String get sectionEvents => 'Latest events';
-
-  @override
   String get sectionEntities => 'Entities';
 
   @override
   String get emptyRuns => 'No agent is running';
-
-  @override
-  String get emptyEvents => 'No events yet';
 
   @override
   String get emptyEntities => 'No entities synced yet';
@@ -411,4 +405,32 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get changeServerMessage =>
       'You are signed out and the cached data on this phone is deleted. Then enter the new server URL.';
+
+  @override
+  String get navCommandShort => 'Command';
+
+  @override
+  String get inboxSummary => 'Morning summary';
+
+  @override
+  String get chatPaneEmpty => 'Pick a chat on the left';
+
+  @override
+  String get inboxPaneEmpty => 'Pick an inbox item on the left';
+
+  @override
+  String quickPromptHint(String agent) {
+    return 'Throw a task at $agent…';
+  }
+
+  @override
+  String get quickPromptSend => 'Send';
+
+  @override
+  String quickPromptIn(String project) {
+    return 'in $project';
+  }
+
+  @override
+  String get sectionChats => 'Sessions';
 }

@@ -19,3 +19,11 @@ String folderName(String dir) {
   final parts = dir.split(RegExp(r'[\\/]')).where((p) => p.isNotEmpty);
   return parts.isEmpty ? dir : parts.last;
 }
+
+/// How long something has run, as a clock: "0:42", "12:05", "1:02:03".
+String elapsedClock(Duration d) {
+  if (d.isNegative) d = Duration.zero;
+  final m = (d.inMinutes % 60).toString().padLeft(d.inHours > 0 ? 2 : 1, '0');
+  final s = (d.inSeconds % 60).toString().padLeft(2, '0');
+  return d.inHours > 0 ? '${d.inHours}:$m:$s' : '$m:$s';
+}

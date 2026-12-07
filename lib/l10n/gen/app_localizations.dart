@@ -368,12 +368,6 @@ abstract class AppLocalizations {
   /// **'Running now'**
   String get sectionRuns;
 
-  /// No description provided for @sectionEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'Latest events'**
-  String get sectionEvents;
-
   /// No description provided for @sectionEntities.
   ///
   /// In en, this message translates to:
@@ -385,12 +379,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No agent is running'**
   String get emptyRuns;
-
-  /// No description provided for @emptyEvents.
-  ///
-  /// In en, this message translates to:
-  /// **'No events yet'**
-  String get emptyEvents;
 
   /// No description provided for @emptyEntities.
   ///
@@ -823,6 +811,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are signed out and the cached data on this phone is deleted. Then enter the new server URL.'**
   String get changeServerMessage;
+
+  /// No description provided for @navCommandShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Command'**
+  String get navCommandShort;
+
+  /// No description provided for @inboxSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning summary'**
+  String get inboxSummary;
+
+  /// No description provided for @chatPaneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a chat on the left'**
+  String get chatPaneEmpty;
+
+  /// No description provided for @inboxPaneEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an inbox item on the left'**
+  String get inboxPaneEmpty;
+
+  /// No description provided for @quickPromptHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Throw a task at {agent}…'**
+  String quickPromptHint(String agent);
+
+  /// No description provided for @quickPromptSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get quickPromptSend;
+
+  /// No description provided for @quickPromptIn.
+  ///
+  /// In en, this message translates to:
+  /// **'in {project}'**
+  String quickPromptIn(String project);
+
+  /// No description provided for @sectionChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions'**
+  String get sectionChats;
 }
 
 class _AppLocalizationsDelegate

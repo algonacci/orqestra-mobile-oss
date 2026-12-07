@@ -17,11 +17,16 @@ class AdaptivePage extends StatelessWidget {
     this.largeTitle = true,
     this.bottom,
     this.heroTag,
+    this.maxContentWidth = 720,
+    this.showBack = true,
     super.key,
   });
 
   final String title;
   final List<Widget> slivers;
+  final double maxContentWidth;
+  /// Tabs can sit beside a pushed chat without gaining a back button.
+  final bool showBack;
   final Future<void> Function()? onRefresh;
   final List<Widget> actions;
   final bool largeTitle;
@@ -29,7 +34,12 @@ class AdaptivePage extends StatelessWidget {
   final Object? heroTag;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
+        final side = c.maxWidth > maxContentWidth ? (c.maxWidth - maxContentWidth) / 2 : 0.0;
+        return _build(context, side == 0 ? slivers : [for (final s in slivers) SliverPadding(padding: EdgeInsets.symmetric(horizontal: side), sliver: s)]);
+      });
+
+  Widget _build(BuildContext context, List<Widget> slivers) {
     final t = Tok.of(context);
     if (isIOS(context)) {
       final trailing = actions.isEmpty ? null : Row(mainAxisSize: MainAxisSize.min, children: actions);
@@ -43,6 +53,7 @@ class AdaptivePage extends StatelessWidget {
                 if (largeTitle)
                   CupertinoSliverNavigationBar(
                     largeTitle: Text(title),
+                    automaticallyImplyLeading: showBack,
                     trailing: trailing,
                     heroTag: heroTag ?? title,
                     transitionBetweenRoutes: false,
@@ -53,6 +64,7 @@ class AdaptivePage extends StatelessWidget {
                   SliverToBoxAdapter(
                     child: CupertinoNavigationBar(
                       middle: Text(title),
+                      automaticallyImplyLeading: showBack,
                       trailing: trailing,
                       heroTag: heroTag ?? title,
                       transitionBetweenRoutes: false,
@@ -74,7 +86,7 @@ class AdaptivePage extends StatelessWidget {
       slivers: [...slivers, const SliverToBoxAdapter(child: SizedBox(height: 96))],
     );
     return Scaffold(
-      appBar: AppBar(title: Text(title), actions: actions),
+      appBar: AppBar(title: Text(title), actions: actions, automaticallyImplyLeading: showBack),
       body: Column(children: [
         Expanded(child: onRefresh == null ? scroll : RefreshIndicator(onRefresh: onRefresh!, child: scroll)),
         ?bottom,
@@ -114,11 +126,10 @@ class Section extends StatelessWidget {
       padding: const EdgeInsets.only(top: 20),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (header != null) Padding(padding: const EdgeInsets.fromLTRB(16, 0, 16, 6), child: header),
-        DecoratedBox(
-          decoration: BoxDecoration(
-            color: t.surface,
-            border: Border.symmetric(horizontal: BorderSide(color: t.border)),
-          ),
+        // Use Material so tile ripples remain visible.
+        Material(
+          color: t.surface,
+          shape: Border.symmetric(horizontal: BorderSide(color: t.border)),
           child: Column(children: [
             for (var i = 0; i < children.length; i++) ...[
               if (i > 0) Divider(height: 1, indent: 16, color: t.border),
@@ -144,9 +155,11 @@ class Tile extends StatelessWidget {
     this.chevron,
     this.titleStyle,
     this.maxLines = 1,
+    this.selected = false,
     super.key,
   });
 
+  final bool selected;
   final String title;
   final String? subtitle;
   final Widget? leading;
@@ -158,13 +171,25 @@ class Tile extends StatelessWidget {
   final int maxLines;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
+        // Keep the title readable when the tile is in a narrow pane.
+        final narrow = c.maxWidth < 360 && info != null && subtitle != null && subtitle!.isNotEmpty;
+        return _build(context, narrow ? '${info!} · ${subtitle!}' : subtitle, narrow ? null : info);
+      });
+
+  Widget _build(BuildContext context, String? subtitle, String? info) {
     final t = Tok.of(context);
     final titleW = Text(title, maxLines: maxLines, overflow: TextOverflow.ellipsis, style: (titleStyle ?? const TextStyle()).copyWith(color: titleStyle?.color ?? t.text));
-    final subW = subtitle == null || subtitle!.isEmpty
+    final subW = subtitle == null || subtitle.isEmpty
         ? null
-        : Text(subtitle!, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: t.muted));
-    final infoW = info == null ? null : Text(info!, style: TextStyle(fontSize: 13, color: t.muted));
+        : Text(subtitle, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: t.muted));
+    // Capped so a narrow list pane gives the title the room, not the time.
+    final infoW = info == null
+        ? null
+        : ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 72),
+            child: Text(info, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 13, color: t.muted)),
+          );
     if (isIOS(context)) {
       final showChevron = chevron ?? onTap != null;
       return CupertinoListTile(
@@ -174,18 +199,20 @@ class Tile extends StatelessWidget {
         additionalInfo: infoW,
         trailing: trailing ?? (showChevron ? const CupertinoListTileChevron() : null),
         onTap: onTap,
-        backgroundColor: t.surface,
+        backgroundColor: selected ? t.attention : t.surface,
         backgroundColorActivated: t.border,
         padding: subW == null ? null : const EdgeInsetsDirectional.fromSTEB(20, 10, 14, 10),
       );
     }
-    return ListTile(
+    final tile = ListTile(
       title: titleW,
       subtitle: subW,
       leading: leading,
       trailing: trailing ?? infoW,
       onTap: onTap,
+      selected: selected,
     );
+    return selected ? Material(color: t.attention, child: tile) : tile;
   }
 }
 
@@ -286,7 +313,7 @@ class AdaptiveField extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final t = Tok.of(context);
-    final caps = keyboardType == TextInputType.emailAddress || keyboardType == TextInputType.url ? TextCapitalization.none : TextCapitalization.sentences;
+    final caps = keyboardType == TextInputType.emailAddress ? TextCapitalization.none : TextCapitalization.sentences;
     if (isIOS(context)) {
       return CupertinoTextField(
         controller: controller,

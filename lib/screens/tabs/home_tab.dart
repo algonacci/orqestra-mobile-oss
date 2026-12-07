@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -12,9 +14,9 @@ import '../../utils/format.dart';
 import '../../widgets/adaptive.dart';
 import '../../widgets/approval_card.dart';
 import '../../widgets/capture_sheet.dart';
+import '../../widgets/layout.dart';
+import '../../widgets/quick_prompt.dart';
 
-/// Command Center, read-only: what waits on the owner, what is running,
-/// what just happened, and the projects per entity.
 class HomeTab extends StatelessWidget {
   const HomeTab({super.key});
 
@@ -24,9 +26,38 @@ class HomeTab extends StatelessWidget {
     final store = context.watch<AppStore>();
     final t = Tok.of(context);
     final runs = store.activeRuns;
-    final events = store.recentEvents(8);
     final projects = store.projects;
     final entities = store.entities;
+
+    // Unfolded: what needs the owner now on the left, the work map on the right.
+    final wide = widthClassOf(context) == WidthClass.expanded;
+    final now = <Widget>[
+      _Status(store: store),
+      const QuickPrompt(),
+      if (store.approvals.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+          child: Column(children: [for (final a in store.approvals) ApprovalCard(approval: a)]),
+        ),
+      if (store.openJobs.isNotEmpty) Section(label: l10n.sectionJobs, children: [for (final j in store.openJobs) JobTile(job: j)]),
+      _Runs(runs: runs),
+    ];
+    final work = <Widget>[
+      if (entities.isEmpty) Section(label: l10n.sectionEntities, children: [EmptyNote(l10n.emptyEntities)]),
+      for (final ent in entities)
+        if (projects.any((p) => p.s('entity') == ent.id))
+          Section(
+            label: ent.s('name'),
+            children: [
+              for (final p in projects.where((p) => p.s('entity') == ent.id))
+                Tile(
+                  title: p.s('name'),
+                  subtitle: p.s('context_dir').isEmpty ? l10n.projectNoFolder : folderName(p.s('context_dir')),
+                  info: _status(l10n, p.s('status')),
+                ),
+            ],
+          ),
+    ];
 
     return AdaptivePage(
       title: l10n.navCommand,
@@ -39,67 +70,18 @@ class HomeTab extends StatelessWidget {
           onPressed: () => showCaptureSheet(context),
         ),
       ],
+      maxContentWidth: wide ? 1200 : 720,
       slivers: [
-        SliverToBoxAdapter(child: _Status(store: store)),
-        if (store.approvals.isNotEmpty)
+        if (wide)
           SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Column(children: [for (final a in store.approvals) ApprovalCard(approval: a)]),
-            ),
-          ),
-        if (store.openJobs.isNotEmpty)
-          SliverToBoxAdapter(
-            child: Section(label: l10n.sectionJobs, children: [for (final j in store.openJobs) JobTile(job: j)]),
-          ),
-        SliverToBoxAdapter(
-          child: Section(
-            label: l10n.sectionRuns,
-            children: runs.isEmpty
-                ? [EmptyNote(l10n.emptyRuns)]
-                : [
-                    for (final r in runs)
-                      Tile(
-                        leading: const Spinner(size: 16),
-                        title: r.s('prompt').isEmpty ? r.s('runtime') : r.s('prompt'),
-                        subtitle: [r.s('runtime'), if (r.s('model').isNotEmpty) r.s('model'), ago(context, r.i('started_at'))].join(' · '),
-                        onTap: store.chat(r.s('session')) == null ? null : () => context.push('${AppRoutes.chat}/${r.s('session')}'),
-                      ),
-                  ],
-          ),
-        ),
-        SliverToBoxAdapter(
-          child: Section(
-            label: l10n.sectionEvents,
-            children: events.isEmpty
-                ? [EmptyNote(l10n.emptyEvents)]
-                : [
-                    for (final e in events)
-                      Tile(
-                        title: e.s('summary').isEmpty ? e.s('kind') : e.s('summary'),
-                        info: ago(context, e.i('at')),
-                        maxLines: 2,
-                      ),
-                  ],
-          ),
-        ),
-        if (entities.isEmpty)
-          SliverToBoxAdapter(child: Section(label: l10n.sectionEntities, children: [EmptyNote(l10n.emptyEntities)])),
-        for (final ent in entities)
-          if (projects.any((p) => p.s('entity') == ent.id))
-            SliverToBoxAdapter(
-              child: Section(
-                label: ent.s('name'),
-                children: [
-                  for (final p in projects.where((p) => p.s('entity') == ent.id))
-                    Tile(
-                      title: p.s('name'),
-                      subtitle: p.s('context_dir').isEmpty ? l10n.projectNoFolder : folderName(p.s('context_dir')),
-                      info: _status(l10n, p.s('status')),
-                    ),
-                ],
-              ),
-            ),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: now)),
+              const SizedBox(width: 8),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: work)),
+            ]),
+          )
+        else
+          for (final w in [...now, ...work]) SliverToBoxAdapter(child: w),
         SliverToBoxAdapter(child: SizedBox(height: 8, child: ColoredBox(color: t.bg))),
       ],
     );
@@ -113,6 +95,67 @@ class HomeTab extends StatelessWidget {
         'cancelled' => l10n.statusCancelled,
         _ => s,
       };
+}
+
+class _Runs extends StatefulWidget {
+  const _Runs({required this.runs});
+  final List<Rec> runs;
+
+  @override
+  State<_Runs> createState() => _RunsState();
+}
+
+class _RunsState extends State<_Runs> {
+  Timer? _tick;
+
+  @override
+  void initState() {
+    super.initState();
+    _schedule();
+  }
+
+  @override
+  void didUpdateWidget(_Runs old) {
+    super.didUpdateWidget(old);
+    _schedule();
+  }
+
+  void _schedule() {
+    if (widget.runs.isEmpty) {
+      _tick?.cancel();
+      _tick = null;
+    } else {
+      _tick ??= Timer.periodic(const Duration(seconds: 1), (_) => setState(() {}));
+    }
+  }
+
+  @override
+  void dispose() {
+    _tick?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final store = context.read<AppStore>();
+    final now = DateTime.now();
+    return Section(
+      label: l10n.sectionRuns,
+      children: widget.runs.isEmpty
+          ? [EmptyNote(l10n.emptyRuns)]
+          : [
+              for (final r in widget.runs)
+                Tile(
+                  leading: const Spinner(size: 16),
+                  title: r.s('prompt').isEmpty ? r.s('runtime') : r.s('prompt'),
+                  subtitle: [r.s('runtime'), if (r.s('model').isNotEmpty) r.s('model')].join(' · '),
+                  info: elapsedClock(now.difference(DateTime.fromMillisecondsSinceEpoch(r.i('started_at')))),
+                  onTap: store.chat(r.s('session')) == null ? null : () => context.go(chatPath(r.s('session'))),
+                ),
+            ],
+    );
+  }
 }
 
 /// One line under the title: counts that matter, and the sync state.
@@ -166,7 +209,7 @@ class JobTile extends StatelessWidget {
           : (job.state == 'claimed' ? const Spinner(size: 16) : Icon(isIOS(context) ? CupertinoIcons.clock : Icons.schedule, color: t.muted, size: 20)),
       title: job.text,
       subtitle: jobStateLabel(l10n, job),
-      onTap: job.chatUid.isEmpty ? null : () => context.push('${AppRoutes.chat}/${job.chatUid}'),
+      onTap: job.chatUid.isEmpty ? null : () => context.go(chatPath(job.chatUid)),
     );
   }
 }

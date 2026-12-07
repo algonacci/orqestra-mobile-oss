@@ -85,24 +85,30 @@ class _ApprovalCardState extends State<ApprovalCard> {
           ),
         ],
         const SizedBox(height: 4),
-        Row(children: [
-          if (a.chatUid.isNotEmpty && chat != null)
-            TextAction(label: l10n.openChat, onPressed: () => context.push('${AppRoutes.chat}/${a.chatUid}')),
-          const Spacer(),
-          TextAction(label: l10n.approvalDeny, destructive: true, onPressed: _busy ? null : () => _answer(false)),
-          const SizedBox(width: 4),
-          if (ios)
-            CupertinoButton(
-              color: t.accent,
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              minimumSize: const Size(44, 36),
-              borderRadius: BorderRadius.circular(9),
-              onPressed: _busy ? null : () => _answer(true),
-              child: _busy ? const CupertinoActivityIndicator() : Text(l10n.approvalAllowOnce, style: TextStyle(color: t.onAccent, fontWeight: FontWeight.w600, fontSize: 15)),
-            )
-          else
-            FilledButton(onPressed: _busy ? null : () => _answer(true), child: Text(l10n.approvalAllowOnce)),
-        ]),
+        // Wraps onto two lines when a narrow pane cannot fit all three.
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          runSpacing: 4,
+          children: [
+            if (a.chatUid.isNotEmpty && chat != null)
+              TextAction(label: l10n.openChat, onPressed: () => context.go(chatPath(a.chatUid))),
+            Wrap(spacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+              TextAction(label: l10n.approvalDeny, destructive: true, onPressed: _busy ? null : () => _answer(false)),
+              if (ios)
+                CupertinoButton(
+                  color: t.accent,
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  minimumSize: const Size(44, 36),
+                  borderRadius: BorderRadius.circular(9),
+                  onPressed: _busy ? null : () => _answer(true),
+                  child: _busy ? const CupertinoActivityIndicator() : Text(l10n.approvalAllowOnce, style: TextStyle(color: t.onAccent, fontWeight: FontWeight.w600, fontSize: 15)),
+                )
+              else
+                FilledButton(onPressed: _busy ? null : () => _answer(true), child: Text(l10n.approvalAllowOnce)),
+            ]),
+          ],
+        ),
       ]),
     );
   }

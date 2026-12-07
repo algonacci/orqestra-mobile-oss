@@ -6,7 +6,6 @@ import 'package:talker_flutter/talker_flutter.dart';
 
 import '../constants/app_constants.dart';
 import '../main.dart';
-import '../screens/chat_screen.dart';
 import '../screens/login_screen.dart';
 import '../screens/main_layout.dart';
 import '../screens/new_chat_screen.dart';
@@ -34,12 +33,22 @@ GoRouter buildRouter(Session session) => GoRouter(
           routes: [
             GoRoute(path: AppRoutes.home, pageBuilder: (_, _) => const NoTransitionPage(child: HomeTab())),
             GoRoute(path: AppRoutes.inbox, pageBuilder: (_, _) => const NoTransitionPage(child: InboxTab())),
-            GoRoute(path: AppRoutes.chats, pageBuilder: (_, _) => const NoTransitionPage(child: ChatsTab())),
+            GoRoute(
+              path: AppRoutes.chats,
+              pageBuilder: (_, _) => const NoTransitionPage(child: ChatsTab()),
+              routes: [
+                // Keep one page key to avoid stacking chats in the detail pane.
+                GoRoute(
+                  path: ':uid',
+                  pageBuilder: (_, s) => MaterialPage(key: const ValueKey('chat'), child: ChatRoute(uid: s.pathParameters['uid']!)),
+                ),
+              ],
+            ),
             GoRoute(path: AppRoutes.settings, pageBuilder: (_, _) => const NoTransitionPage(child: SettingsTab())),
           ],
         ),
         GoRoute(path: AppRoutes.newChat, builder: (_, _) => const NewChatScreen()),
-        GoRoute(path: '${AppRoutes.chat}/:uid', builder: (_, s) => ChatScreen(uid: s.pathParameters['uid']!)),
+        GoRoute(path: '/chat/:uid', redirect: (_, s) => chatPath(s.pathParameters['uid']!)),
         GoRoute(path: '/', redirect: (_, _) => AppRoutes.home),
         if (kDebugMode && talker != null)
           GoRoute(path: AppRoutes.talker, builder: (_, _) => TalkerScreen(talker: talker!)),
