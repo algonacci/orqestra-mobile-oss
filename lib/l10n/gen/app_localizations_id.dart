@@ -430,4 +430,143 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sectionChats => 'Sesi';
+
+  @override
+  String get sectionEvents => 'Event terbaru';
+
+  @override
+  String get emptyEvents => 'Belum ada event';
+
+  @override
+  String get loginScanQr => 'Pindai QR dari desktop';
+
+  @override
+  String get pairTitle => 'Pasangkan desktop';
+
+  @override
+  String get pairClose => 'Tutup';
+
+  @override
+  String get pairHelp => 'Cara memasangkan';
+
+  @override
+  String get pairHelpTitle => 'Memasangkan desktop';
+
+  @override
+  String get pairHelpBody =>
+      'Pindai QR yang tampil di desktop Orqestra, di Pengaturan → Sync → Pasangkan HP. HP ini membacanya langsung dari layar, tidak lewat galeri.';
+
+  @override
+  String get pairTorchOn => 'Nyalakan lampu';
+
+  @override
+  String get pairTorchOff => 'Matikan lampu';
+
+  @override
+  String get pairScanTitle => 'Arahkan ke QR di Mac';
+
+  @override
+  String get pairScanHint =>
+      'Di desktop Orqestra buka Pengaturan → Sync → Pasangkan HP.';
+
+  @override
+  String get pairStepScan => 'Pindai';
+
+  @override
+  String get pairStepMatch => 'Cocokkan kode';
+
+  @override
+  String get pairStepAllow => 'Allow';
+
+  @override
+  String get pairDetected => 'QR terbaca';
+
+  @override
+  String pairContacting(String host) {
+    return 'Menghubungi $host…';
+  }
+
+  @override
+  String pairVerifyConnected(String host) {
+    return 'Server · $host';
+  }
+
+  @override
+  String get pairVerifyTitle => 'Cocokkan kode ini dengan layar Mac';
+
+  @override
+  String get pairVerifyNote =>
+      'Kode ini khusus untuk HP ini. Kalau beda dengan layar, jangan klik Izinkan.';
+
+  @override
+  String pairVerifyMacShows(String device, String code) {
+    return 'Di Mac muncul \"$device ingin masuk. Kode cek $code\" dengan tombol Izinkan.';
+  }
+
+  @override
+  String get pairInvalid => 'Itu bukan kode pairing Orqestra.';
+
+  @override
+  String get pairCheckCodeLabel => 'Kode cek';
+
+  @override
+  String get pairWaiting => 'Menunggu persetujuan di Mac';
+
+  @override
+  String get pairSuccessTitle => 'HP terhubung';
+
+  @override
+  String pairSuccessBody(String host) {
+    return 'HP ini sekarang bisa kirim prompt dan menjawab izin agent di $host.';
+  }
+
+  @override
+  String get pairStart => 'Mulai';
+
+  @override
+  String get pairScanAgain => 'Pindai lagi';
+
+  @override
+  String get pairBack => 'Kembali';
+
+  @override
+  String get pairOpenSettings => 'Buka Pengaturan';
+
+  @override
+  String get pairErrUsedTitle => 'QR ini sudah dipakai';
+
+  @override
+  String get pairErrUsedBody =>
+      'Sudah dipindai HP lain, atau sudah kedaluwarsa. Buat QR baru di Mac lalu pindai lagi.';
+
+  @override
+  String get pairErrDeniedTitle => 'Ditolak di Mac';
+
+  @override
+  String get pairErrDeniedBody =>
+      'Desktop menolak HP ini. Pindai QR baru, lalu izinkan di sana.';
+
+  @override
+  String get pairErrTimeoutTitle => 'Mac tidak menjawab';
+
+  @override
+  String get pairErrTimeoutBody =>
+      'Kode kedaluwarsa sebelum desktop mengizinkan. Pindai QR baru.';
+
+  @override
+  String get pairErrNetworkTitle => 'Tidak bisa menghubungi server';
+
+  @override
+  String get pairErrNetworkBody =>
+      'Server tidak menjawab. Periksa alamat di Mac dan koneksi HP ini.';
+
+  @override
+  String get pairErrCameraTitle => 'Akses kamera mati';
+
+  @override
+  String get pairErrCameraBody =>
+      'Orqestra butuh kamera untuk membaca QR. Nyalakan di Pengaturan.';
+
+  @override
+  String get pairErrInvalidTitle => 'Bukan QR Orqestra';
 }

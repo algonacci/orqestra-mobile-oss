@@ -859,6 +859,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sessions'**
   String get sectionChats;
+
+  /// No description provided for @sectionEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest events'**
+  String get sectionEvents;
+
+  /// No description provided for @emptyEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'No events yet'**
+  String get emptyEvents;
+
+  /// No description provided for @loginScanQr.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR from desktop'**
+  String get loginScanQr;
+
+  /// No description provided for @pairTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pair desktop'**
+  String get pairTitle;
+
+  /// No description provided for @pairClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get pairClose;
+
+  /// No description provided for @pairHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'How pairing works'**
+  String get pairHelp;
+
+  /// No description provided for @pairHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairing a desktop'**
+  String get pairHelpTitle;
+
+  /// No description provided for @pairHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR that Orqestra desktop shows under Settings → Sync → Pair phone. This phone reads it straight from the screen; nothing is picked from the gallery.'**
+  String get pairHelpBody;
+
+  /// No description provided for @pairTorchOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the light on'**
+  String get pairTorchOn;
+
+  /// No description provided for @pairTorchOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the light off'**
+  String get pairTorchOff;
+
+  /// No description provided for @pairScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at the QR on your Mac'**
+  String get pairScanTitle;
+
+  /// No description provided for @pairScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'In Orqestra desktop open Settings → Sync → Pair phone.'**
+  String get pairScanHint;
+
+  /// No description provided for @pairStepScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get pairStepScan;
+
+  /// No description provided for @pairStepMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the code'**
+  String get pairStepMatch;
+
+  /// No description provided for @pairStepAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get pairStepAllow;
+
+  /// No description provided for @pairDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'QR read'**
+  String get pairDetected;
+
+  /// No description provided for @pairContacting.
+  ///
+  /// In en, this message translates to:
+  /// **'Contacting {host}…'**
+  String pairContacting(String host);
+
+  /// No description provided for @pairVerifyConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Server · {host}'**
+  String pairVerifyConnected(String host);
+
+  /// No description provided for @pairVerifyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Match this code with your Mac'**
+  String get pairVerifyTitle;
+
+  /// No description provided for @pairVerifyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is for this phone only. If it does not match the screen, do not tap Allow.'**
+  String get pairVerifyNote;
+
+  /// No description provided for @pairVerifyMacShows.
+  ///
+  /// In en, this message translates to:
+  /// **'The Mac shows \"{device} wants to sign in. Check code {code}\" with an Allow button.'**
+  String pairVerifyMacShows(String device, String code);
+
+  /// No description provided for @pairInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That is not an Orqestra pairing code.'**
+  String get pairInvalid;
+
+  /// No description provided for @pairCheckCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Check code'**
+  String get pairCheckCodeLabel;
+
+  /// No description provided for @pairWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval on the Mac'**
+  String get pairWaiting;
+
+  /// No description provided for @pairSuccessTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone connected'**
+  String get pairSuccessTitle;
+
+  /// No description provided for @pairSuccessBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone can now send prompts and answer agent permissions on {host}.'**
+  String pairSuccessBody(String host);
+
+  /// No description provided for @pairStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get pairStart;
+
+  /// No description provided for @pairScanAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan again'**
+  String get pairScanAgain;
+
+  /// No description provided for @pairBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get pairBack;
+
+  /// No description provided for @pairOpenSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Settings'**
+  String get pairOpenSettings;
+
+  /// No description provided for @pairErrUsedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This QR is already used'**
+  String get pairErrUsedTitle;
+
+  /// No description provided for @pairErrUsedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Another device scanned it first, or it expired. Make a new QR on the Mac and scan again.'**
+  String get pairErrUsedBody;
+
+  /// No description provided for @pairErrDeniedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied on the Mac'**
+  String get pairErrDeniedTitle;
+
+  /// No description provided for @pairErrDeniedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The desktop rejected this phone. Scan a new QR and allow it there.'**
+  String get pairErrDeniedBody;
+
+  /// No description provided for @pairErrTimeoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer from the Mac'**
+  String get pairErrTimeoutTitle;
+
+  /// No description provided for @pairErrTimeoutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The code expired before the desktop allowed it. Scan a new QR.'**
+  String get pairErrTimeoutBody;
+
+  /// No description provided for @pairErrNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot reach the server'**
+  String get pairErrNetworkTitle;
+
+  /// No description provided for @pairErrNetworkBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not answer. Check the address on the Mac and this phone\'s connection.'**
+  String get pairErrNetworkBody;
+
+  /// No description provided for @pairErrCameraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera access is off'**
+  String get pairErrCameraTitle;
+
+  /// No description provided for @pairErrCameraBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Orqestra needs the camera to read the QR. Turn it on in Settings.'**
+  String get pairErrCameraBody;
+
+  /// No description provided for @pairErrInvalidTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not an Orqestra QR'**
+  String get pairErrInvalidTitle;
 }
 
 class _AppLocalizationsDelegate

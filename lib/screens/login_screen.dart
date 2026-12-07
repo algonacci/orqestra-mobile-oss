@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import '../api/orq_api.dart';
 import '../api/server_url.dart';
 import '../providers/theme_manager.dart';
+import '../screens/qr_scan_screen.dart';
 import '../state/session.dart';
 import '../state/store.dart';
 import '../theme/tokens.dart';
@@ -75,6 +76,12 @@ class _LoginScreenState extends State<LoginScreen> {
     } finally {
       if (mounted) setState(() => _busy = false);
     }
+  }
+
+  /// The QR flow signs in on its own; the router moves on when the session
+  /// becomes signed in, so this only has to show the scanner.
+  void _scanQr() {
+    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const QrScanScreen()));
   }
 
   Future<void> _check(String email) async {
@@ -157,6 +164,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 12),
                   SizedBox(width: double.infinity, child: PrimaryButton(label: l10n.loginSendLink, busy: _busy, onPressed: _start)),
+                  const SizedBox(height: 4),
+                  SizedBox(
+                    width: double.infinity,
+                    child: TextAction(label: l10n.loginScanQr, onPressed: _busy ? null : _scanQr),
+                  ),
                 ] else ...[
                   Text(l10n.loginCheckEmail(_email.text.trim()), textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600, color: t.text)),
                   const SizedBox(height: 6),

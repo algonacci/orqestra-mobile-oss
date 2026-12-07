@@ -227,10 +227,13 @@ class Spinner extends StatelessWidget {
 }
 
 class PrimaryButton extends StatelessWidget {
-  const PrimaryButton({required this.label, required this.onPressed, this.busy = false, super.key});
+  const PrimaryButton({required this.label, required this.onPressed, this.busy = false, this.minHeight, super.key});
   final String label;
   final VoidCallback? onPressed;
   final bool busy;
+
+  /// Taller than the default when a screen wants a full 48dp touch target.
+  final double? minHeight;
 
   @override
   Widget build(BuildContext context) {
@@ -240,28 +243,45 @@ class PrimaryButton extends StatelessWidget {
       return CupertinoButton(
         color: t.accent,
         borderRadius: BorderRadius.circular(10),
+        minimumSize: Size(0, minHeight ?? 44),
         onPressed: busy ? null : onPressed,
         child: DefaultTextStyle.merge(style: TextStyle(color: t.onAccent, fontWeight: FontWeight.w600), child: child),
       );
     }
-    return FilledButton(onPressed: busy ? null : onPressed, child: child);
+    return FilledButton(
+      style: minHeight == null ? null : FilledButton.styleFrom(minimumSize: Size(0, minHeight!)),
+      onPressed: busy ? null : onPressed,
+      child: child,
+    );
   }
 }
 
 class TextAction extends StatelessWidget {
-  const TextAction({required this.label, required this.onPressed, this.destructive = false, super.key});
+  const TextAction({required this.label, required this.onPressed, this.destructive = false, this.minHeight, super.key});
   final String label;
   final VoidCallback? onPressed;
   final bool destructive;
+
+  /// Taller than the default when a screen wants a full 48dp touch target.
+  final double? minHeight;
 
   @override
   Widget build(BuildContext context) {
     final t = Tok.of(context);
     final style = TextStyle(color: destructive ? t.danger : t.accent, fontWeight: FontWeight.w600);
     if (isIOS(context)) {
-      return CupertinoButton(padding: const EdgeInsets.symmetric(horizontal: 10), minimumSize: const Size(44, 36), onPressed: onPressed, child: Text(label, style: style));
+      return CupertinoButton(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        minimumSize: Size(44, minHeight ?? 36),
+        onPressed: onPressed,
+        child: Text(label, style: style),
+      );
     }
-    return TextButton(onPressed: onPressed, child: Text(label, style: style));
+    return TextButton(
+      style: minHeight == null ? null : TextButton.styleFrom(minimumSize: Size(0, minHeight!)),
+      onPressed: onPressed,
+      child: Text(label, style: style),
+    );
   }
 }
 
